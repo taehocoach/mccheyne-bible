@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- 앱 아이콘: 주색 바탕에 펼친 책. 가장자리까지 바탕을 채워 maskable 아이콘으로도 쓴다. -->
+  <rect width="512" height="512" fill="#5C7A4A"/>
+  <g fill="#F7F3EA">
+    <path d="M248 178c-34-20-84-27-128-21v196c44-6 94 1 128 21z"/>
+    <path d="M264 178c34-20 84-27 128-21v196c-44-6-94 1-128 21z"/>
+  </g>
+  <g fill="none" stroke="#B9C9A8" stroke-width="7" stroke-linecap="round">
+    <path d="M148 205c26-2 52 2 74 12M148 240c26-2 52 2 74 12M148 275c26-2 52 2 74 12"/>
+    <path d="M364 205c-26-2-52 2-74 12M364 240c-26-2-52 2-74 12M364 275c-26-2-52 2-74 12"/>
+  </g>
+</svg>

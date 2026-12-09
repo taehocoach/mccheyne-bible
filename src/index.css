@@ -1,0 +1,117 @@
+@import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
+/* 오프닝 메모용 명조체 (글자 범위별로 나뉘어 필요한 부분만 내려받는다) */
+@import '@fontsource/nanum-myeongjo/400.css';
+@import 'tailwindcss';
+
+/* 색은 여기 한 곳에만 정의한다. 화면 코드에는 색 값을 직접 쓰지 않는다. */
+:root {
+  --bg: #f7f3ea;
+  --card: #ffffff;
+  --primary: #5c7a4a;
+  --on-primary: #ffffff;
+  --secondary: #b9c9a8;
+  --gold: #b08a3e;
+  --text: #2e3a24;
+  --subtext: #8a7f6a;
+  --muted: #e4ddcb;
+  /* 전체 초기화 확인 창에서만 쓴다 */
+  --danger: #a3412f;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --bg: #1c2118;
+  --card: #262c21;
+  --primary: #8fae78;
+  --on-primary: #1c2118;
+  --secondary: #4a5e3d;
+  --gold: #d4af63;
+  --text: #ece6d6;
+  --subtext: #a9a491;
+  --muted: #343b2e;
+  --danger: #d98a76;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme='system'] {
+    --bg: #1c2118;
+    --card: #262c21;
+    --primary: #8fae78;
+    --on-primary: #1c2118;
+    --secondary: #4a5e3d;
+    --gold: #d4af63;
+    --text: #ece6d6;
+    --subtext: #a9a491;
+    --muted: #343b2e;
+    --danger: #d98a76;
+    color-scheme: dark;
+  }
+}
+
+/* 글자 크기: rem 기준으로 화면 전체가 함께 커진다 */
+:root[data-font='normal'] { font-size: 100%; }
+:root[data-font='large'] { font-size: 112.5%; }
+:root[data-font='xlarge'] { font-size: 125%; }
+
+/* 세로가 짧은 화면 (예: 320×568) */
+@custom-variant short (@media (max-height: 640px));
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-secondary: var(--secondary);
+  --color-gold: var(--gold);
+  --color-text: var(--text);
+  --color-subtext: var(--subtext);
+  --color-muted: var(--muted);
+  --color-danger: var(--danger);
+  --font-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui,
+    'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  --font-serif: 'Nanum Myeongjo', 'Noto Serif KR', AppleMyungjo, Batang, serif;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* 길게 누르기를 쓰는 곳에서 글자 선택과 iOS 메뉴를 막는다 */
+.no-callout {
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+@keyframes check-pop {
+  0% { transform: scale(0.6); }
+  60% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+.check-pop {
+  animation: check-pop 260ms ease-out;
+}
+
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.card-in {
+  animation: card-in 280ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .check-pop,
+  .card-in { animation: none; }
+}
